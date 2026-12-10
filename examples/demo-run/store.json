@@ -1,0 +1,293 @@
+{
+ "customers": [
+  {
+   "id": "alex",
+   "name": "Alex Consulting Ltd",
+   "contact": "Alex Morgan",
+   "address": "12 Market Street, Irvine, CA 92614",
+   "email": "alex@alexconsulting.example",
+   "hourly_rate": 85.0,
+   "currency": "USD",
+   "timesheet_format": "detailed",
+   "invoice_format": "weekly",
+   "invoice_prefix": "INV-",
+   "next_invoice_no": 2,
+   "consultant": "Royal Dean",
+   "timesheet_example": "examples/example-timesheet-alex.html",
+   "invoice_example": "examples/example-invoice-alex.html",
+   "notes": ""
+  },
+  {
+   "id": "sunset",
+   "name": "Sunset Yoga Studio",
+   "contact": "Maya Chen",
+   "address": "48 Ocean Ave, Laguna Beach, CA 92651",
+   "email": "hello@sunsetyoga.example",
+   "hourly_rate": 120.0,
+   "currency": "USD",
+   "timesheet_format": "simple",
+   "invoice_format": "single",
+   "invoice_prefix": "SY-",
+   "next_invoice_no": 2,
+   "consultant": "Royal Dean",
+   "timesheet_example": null,
+   "invoice_example": null,
+   "notes": ""
+  }
+ ],
+ "entries": [
+  {
+   "date": "2026-12-01",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "ClickUp setup and task review",
+   "source": "chat",
+   "id": "e53654c34"
+  },
+  {
+   "date": "2026-12-02",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "AI training session prep",
+   "source": "chat",
+   "id": "ee5acd16f"
+  },
+  {
+   "date": "2026-12-03",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Vet clinic workflow mapping",
+   "source": "chat",
+   "id": "e3f5fa2f4"
+  },
+  {
+   "date": "2026-12-04",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Invoice review and follow-ups",
+   "source": "chat",
+   "id": "ee6bf81e7"
+  },
+  {
+   "date": "2026-12-07",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Client onboarding flow",
+   "source": "chat",
+   "id": "e549406a0"
+  },
+  {
+   "date": "2026-12-08",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Automation audit for the front desk",
+   "source": "chat",
+   "id": "e35ddf78b"
+  },
+  {
+   "date": "2026-12-09",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "AI tools demo for the team",
+   "source": "chat",
+   "id": "e9e99703a"
+  },
+  {
+   "date": "2026-12-10",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Weekly report and planning",
+   "source": "chat",
+   "id": "e30cd4092"
+  },
+  {
+   "date": "2026-12-11",
+   "customer": "alex",
+   "hours": 7.0,
+   "notes": "Chatbot replies review",
+   "source": "chat",
+   "id": "e6ab6cb78"
+  },
+  {
+   "date": "2026-12-14",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Social content pipeline setup",
+   "source": "chat",
+   "id": "ebac92100"
+  },
+  {
+   "date": "2026-12-15",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "ClickUp setup and task review",
+   "source": "chat",
+   "id": "e196a3637"
+  },
+  {
+   "date": "2026-12-16",
+   "customer": "alex",
+   "hours": 7.75,
+   "notes": "AI training session prep",
+   "source": "timer",
+   "id": "e08982dea",
+   "start": "09:12",
+   "end": "17:05"
+  },
+  {
+   "date": "2026-12-17",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Vet clinic workflow mapping",
+   "source": "chat",
+   "id": "e09a7801e"
+  },
+  {
+   "date": "2026-12-18",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Invoice review and follow-ups",
+   "source": "chat",
+   "id": "e5058ce4f"
+  },
+  {
+   "date": "2026-12-21",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Client onboarding flow",
+   "source": "chat",
+   "id": "e5edfdcfb"
+  },
+  {
+   "date": "2026-12-22",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Automation audit for the front desk",
+   "source": "chat",
+   "id": "e3c17e37d"
+  },
+  {
+   "date": "2026-12-23",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "AI tools demo for the team",
+   "source": "chat",
+   "id": "e6559bd95"
+  },
+  {
+   "date": "2026-12-28",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Weekly report and planning",
+   "source": "chat",
+   "id": "ea17d75e9"
+  },
+  {
+   "date": "2026-12-29",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Chatbot replies review",
+   "source": "chat",
+   "id": "e09c6b1c6"
+  },
+  {
+   "date": "2026-12-30",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "Social content pipeline setup",
+   "source": "chat",
+   "id": "eb04819df"
+  },
+  {
+   "date": "2026-12-31",
+   "customer": "alex",
+   "hours": 8.0,
+   "notes": "ClickUp setup and task review",
+   "source": "chat",
+   "id": "ef2cf2e71"
+  },
+  {
+   "id": "e07ece13d",
+   "date": "2026-12-03",
+   "customer": "sunset",
+   "hours": 4.0,
+   "start": "",
+   "end": "",
+   "notes": "Booking system walkthrough",
+   "source": "chat"
+  },
+  {
+   "id": "e278be9ad",
+   "date": "2026-12-10",
+   "customer": "sunset",
+   "hours": 4.0,
+   "start": "",
+   "end": "",
+   "notes": "Class schedule automation",
+   "source": "chat"
+  },
+  {
+   "id": "e6251e0ea",
+   "date": "2026-12-17",
+   "customer": "sunset",
+   "hours": 3.0,
+   "start": "",
+   "end": "",
+   "notes": "Review replies and follow-up",
+   "source": "chat"
+  }
+ ],
+ "days_off": [
+  {
+   "date": "2026-12-24",
+   "note": "Christmas Eve \u2014 office closed"
+  }
+ ],
+ "timers": {},
+ "drafts": [
+  {
+   "customer": "alex",
+   "year": 2026,
+   "month": 12,
+   "what": "both",
+   "status": "approved",
+   "hours": 166.75,
+   "amount": 14173.75,
+   "currency": "USD",
+   "invoice_no": "INV-2026-0001",
+   "files": {
+    "timesheet_html": "/tmp/tnet-test-demo/drafts/alex-2026-12/timesheet-draft.html",
+    "timesheet_csv": "/tmp/tnet-test-demo/drafts/alex-2026-12/timesheet-draft.csv",
+    "invoice_html": "/tmp/tnet-test-demo/drafts/alex-2026-12/invoice-draft.html"
+   },
+   "days": 21,
+   "final_files": {
+    "timesheet_html": "/tmp/tnet-test-demo/out/alex/2026-12/timesheet.html",
+    "timesheet_csv": "/tmp/tnet-test-demo/out/alex/2026-12/timesheet.csv",
+    "invoice_html": "/tmp/tnet-test-demo/out/alex/2026-12/invoice.html"
+   }
+  },
+  {
+   "customer": "sunset",
+   "year": 2026,
+   "month": 12,
+   "what": "both",
+   "status": "approved",
+   "hours": 11.0,
+   "amount": 1320.0,
+   "currency": "USD",
+   "invoice_no": "SY-2026-0001",
+   "files": {
+    "timesheet_html": "/tmp/tnet-test-demo/drafts/sunset-2026-12/timesheet-draft.html",
+    "timesheet_csv": "/tmp/tnet-test-demo/drafts/sunset-2026-12/timesheet-draft.csv",
+    "invoice_html": "/tmp/tnet-test-demo/drafts/sunset-2026-12/invoice-draft.html"
+   },
+   "days": 3,
+   "final_files": {
+    "timesheet_html": "/tmp/tnet-test-demo/out/sunset/2026-12/timesheet.html",
+    "timesheet_csv": "/tmp/tnet-test-demo/out/sunset/2026-12/timesheet.csv",
+    "invoice_html": "/tmp/tnet-test-demo/out/sunset/2026-12/invoice.html"
+   }
+  }
+ ]
+}
