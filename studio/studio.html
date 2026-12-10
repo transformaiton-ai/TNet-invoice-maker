@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>TNet Invoice Maker — your timesheets and invoices</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--aqua:#77cebf;--blue:#7c9cf0;--indigo:#284ea6;--ink:#eaf1f8;--mute:#8fa3bf;--red:#ff5a7a;--amber:#ffd166;--card:#0d162c;--line:rgba(143,163,191,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#060b17;color:var(--ink);font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}
+body{background-image:linear-gradient(180deg,#060b17 0%,#091123 56%,#0c162e 100%);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:6px 0 18px}
+.brand{display:flex;align-items:center;gap:.8em}
+.brand-pill{background:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.brand-pill img{height:40px;width:auto;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-name{font-weight:900;font-size:22px}
+.brand-site{color:var(--mute);font-size:13px}
+.slogan{font-weight:700;color:var(--aqua);font-size:13px}
+h1{font-weight:900;font-size:clamp(28px,4vw,44px);letter-spacing:-.01em;line-height:1.05}
+h1 .g{background:linear-gradient(90deg,var(--aqua),var(--blue) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:15px;margin-top:6px;max-width:640px;line-height:1.5}
+.help{font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:rgba(13,22,44,.8);border:1px solid var(--line);border-radius:999px;padding:.6em 1.3em;cursor:pointer;text-decoration:none;white-space:nowrap}
+.help:hover{border-color:rgba(119,206,191,.6)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
+.stat b{display:block;font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:19px;font-weight:900;margin-bottom:4px}
+.card p.note{color:var(--mute);font-size:13px;line-height:1.5;margin-bottom:12px}
+.card p.note b{color:var(--ink)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:rgba(6,11,23,.85);border:1px solid var(--line);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+.cmd{display:block;margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:rgba(6,11,23,.85);border:1px solid var(--line);border-radius:8px;padding:9px 11px;overflow-wrap:anywhere;line-height:1.5}
+.picker{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pick{font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:rgba(6,11,23,.8);border:1px solid var(--line);border-radius:999px;padding:.6em 1.3em;cursor:pointer}
+.pick.on{background:linear-gradient(90deg,var(--aqua),var(--blue));color:#06101f;border-color:transparent}
+.pick small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.timer-row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-top:12px}
+.big-btn{flex:1;min-width:220px;font:inherit;font-weight:900;font-size:20px;color:#06101f;border:0;border-radius:16px;padding:18px 20px;background:linear-gradient(90deg,var(--aqua),var(--blue));cursor:pointer}
+.big-btn.out{background:rgba(13,22,44,.8);color:var(--ink);border:1px solid var(--line)}
+.big-btn:disabled{opacity:.45;cursor:default}
+.big-btn small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.clock{flex:1;min-width:220px;background:rgba(6,11,23,.8);border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-align:center}
+.clock b{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.clock span{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+textarea,input[type=text],select{font:inherit;font-size:14px;color:var(--ink);background:rgba(6,11,23,.8);border:1px solid var(--line);border-radius:10px;padding:.65em .9em;outline:none;width:100%}
+textarea:focus,input:focus,select:focus{border-color:var(--aqua)}
+label.fl{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:160px}
+.btn{font:inherit;font-weight:900;font-size:14px;color:#06101f;border:0;border-radius:999px;padding:.65em 1.5em;background:linear-gradient(90deg,var(--aqua),var(--blue));cursor:pointer;white-space:nowrap}
+.btn.ghost{background:rgba(13,22,44,.8);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td[contenteditable]{outline:none;border-radius:6px}
+td[contenteditable]:focus{background:rgba(119,206,191,.12);box-shadow:0 0 0 1px var(--aqua)}
+tr.total td{font-weight:900;border-top:2px solid var(--line)}
+.tag{font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tag.timer{color:var(--aqua);border-color:rgba(119,206,191,.5)}
+.tag.screenshot{color:var(--amber);border-color:rgba(255,209,102,.5)}
+.del{font:inherit;font-size:13px;color:var(--red);background:none;border:0;cursor:pointer;padding:2px 6px}
+.draft-banner{background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.55);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:12px 0}
+.draft-banner b{color:var(--amber)}
+.ok-banner{background:rgba(119,206,191,.1);border:1px solid rgba(119,206,191,.5);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:12px 0}
+.ok-banner b{color:var(--aqua)}
+iframe.preview{width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
+.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.alo-box{display:flex;gap:12px;align-items:flex-start}
+.alo-face{flex:none;width:58px;height:58px;position:relative}
+.alo-face .head{position:absolute;left:4px;right:4px;top:12px;height:40px;background:#f4f7fa;border-radius:16px 16px 12px 12px}
+.alo-face .visor{position:absolute;left:8px;right:8px;top:22px;height:16px;background:#0a1220;border-radius:8px}
+.alo-face .eye{position:absolute;top:27px;width:7px;height:7px;border-radius:50%;background:#39e6ff;box-shadow:0 0 8px #39e6ff}
+.alo-face .eye.l{left:17px}.alo-face .eye.r{right:17px}
+.alo-face .ant{position:absolute;left:50%;top:0;width:2px;height:12px;background:#c8d2de;transform:translateX(-50%)}
+.alo-face .pom{position:absolute;left:50%;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--aqua);transform:translateX(-50%)}
+.alo-face .ear{position:absolute;top:26px;width:6px;height:12px;background:#7c9cf0;border-radius:3px}
+.alo-face .ear.l{left:0}.alo-face .ear.r{right:0}
+.alo-chat{flex:1;min-width:0}
+.alo-answer{margin-top:10px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.alo-answer:empty{display:none}
+.foot{color:var(--mute);font-size:12px;line-height:1.6;margin-top:8px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.big-btn{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <a class="brand-pill" href="https://www.transformaiton.net/tools/tnet-invoice-maker" target="_blank" rel="noopener"><img src="transformaiton-logo.png" alt="Transformaiton"></a>
+    <div class="brand-text"><span class="brand-name">Transformaiton</span><span class="brand-site">transformaiton.net</span><span class="slogan">Your AI Advisor is waiting for you</span></div>
+  </div>
+  <a class="help" href="https://www.transformaiton.net/tools/tnet-invoice-maker" target="_blank" rel="noopener">Help</a>
+</header>
+
+<h1>Your timesheets, <span class="g">your invoices.</span></h1>
+<p class="sub">Log the hours once — in chat, with the check-in buttons, or from a screenshot of your task system — and ALO keeps them for every customer. At the end of the month, review the draft, approve it, and download it.</p>
+
+<div class="stats">
+  <div class="stat"><b id="st-cust">0</b><span>Customers</span></div>
+  <div class="stat"><b id="st-days">0</b><span>Days logged</span></div>
+  <div class="stat"><b id="st-hours">0</b><span>Hours this month</span></div>
+  <div class="stat"><b id="st-bill">—</b><span>Billable this month</span></div>
+</div>
+
+<div class="card" id="card-customer">
+  <h2>1 · Pick a customer</h2>
+  <p class="note">Every customer has their own timesheet format, invoice format, rate, and client info. Pick one — everything below switches to them.</p>
+  <div class="picker" id="customer-picker"></div>
+  <p class="note" id="customer-detail" style="margin-top:10px"></p>
+</div>
+
+<div class="card" id="card-tracker">
+  <h2>2 · Day tracker — check in, check out</h2>
+  <p class="note">Like a machine you check in and check out of. Press <b>I started working</b> when you start, <b>I finished working</b> when you stop — it measures the time and knows how many hours you worked that day. Or just tell ALO: <i>“I worked 7 hours today.”</i></p>
+  <div class="timer-row">
+    <button class="big-btn" id="btn-in" type="button">I started working<small>Press when you start — the clock runs</small></button>
+    <button class="big-btn out" id="btn-out" type="button" disabled>I finished working<small>Press when you stop — it logs the hours</small></button>
+    <div class="clock"><b id="clock">00:00:00</b><span id="clock-sub">Not checked in</span></div>
+  </div>
+  <label class="fl" for="day-note">What did you do today? (goes on the timesheet)</label>
+  <textarea id="day-note" rows="2" placeholder="e.g. ClickUp tasks, client onboarding flow, invoice review…"></textarea>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="btn-log-day" type="button">Log this day</button>
+    <button class="btn ghost" id="btn-log-hours" type="button">Log hours I type instead</button>
+    <span style="flex:2;min-width:200px;color:var(--mute);font-size:13px" id="log-msg">The log is saved by your assistant (Claude) into the hours table — this page hands it the entry.</span>
+  </div>
+</div>
+
+<div class="card" id="card-hours">
+  <h2>3 · The hours table</h2>
+  <p class="note">Your own table of tracked hours — check it any time you forget what you worked on a given day. Click a number or a note to change it; the change is yours to download and hand to ALO.</p>
+  <div class="row">
+    <div><label class="fl" for="month-sel">Month</label><select id="month-sel"></select></div>
+    <div><label class="fl" for="hours-filter">Search</label><input type="text" id="hours-filter" placeholder="a date, a task, a customer…"></div>
+    <div style="flex:0"><label class="fl">&nbsp;</label><button class="btn ghost" id="btn-export-hours" type="button">Download changes</button></div>
+  </div>
+  <div style="overflow-x:auto"><table id="hours-table">
+    <thead><tr><th>Date</th><th>Customer</th><th class="num">Hours</th><th>Time</th><th>What I did</th><th>Source</th><th></th></tr></thead>
+    <tbody id="hours-body"></tbody>
+  </table></div>
+  <p class="foot" id="hours-foot"></p>
+</div>
+
+<div class="card" id="card-generate">
+  <h2>4 · Generate — review, approve, download</h2>
+  <p class="note">At the end of the month, ALO builds the timesheet and the invoice from the hours table. You review the <b>draft</b> first — nothing here is final, and nothing is downloadable, until you approve it.</p>
+  <div class="row">
+    <div><label class="fl" for="gen-month">Month</label><select id="gen-month"></select></div>
+    <div><label class="fl" for="gen-what">Generate</label><select id="gen-what">
+      <option value="both">Timesheets + invoices</option>
+      <option value="timesheets">Timesheets only</option>
+      <option value="invoices">Invoices only</option>
+    </select></div>
+    <div style="flex:0"><label class="fl">&nbsp;</label><button class="btn" id="btn-gen-cmd" type="button">Show me the command</button></div>
+  </div>
+  <p class="note" id="gen-cmd" style="margin-top:10px"></p>
+  <div id="draft-area"></div>
+</div>
+
+<div class="card" id="card-alo">
+  <h2>Ask ALO</h2>
+  <p class="note">ALO reads only the hours table on this computer — no upload, no key. Ask him what you worked, when the holidays were, or what you bill.</p>
+  <div class="alo-box">
+    <div class="alo-face" aria-hidden="true"><span class="ant"></span><span class="pom"></span><span class="head"></span><span class="visor"></span><span class="eye l"></span><span class="eye r"></span><span class="ear l"></span><span class="ear r"></span></div>
+    <div class="alo-chat">
+      <form id="alo-form"><div class="row"><input type="text" id="alo-q" placeholder="Which days did I not work in December 2026?" autocomplete="off"><button class="btn" type="submit" style="flex:0">Ask ALO</button></div></form>
+      <div class="alo-answer" id="alo-answer"></div>
+    </div>
+  </div>
+</div>
+
+<p class="foot">TNet Invoice Maker · Transformaiton · Runs on your own Claude or GPT plan, your tokens — no API signup. The hours table lives on your computer (<span id="foot-generated"></span>). The studio is a snapshot: after logging new hours, rebuild it with <code>python scripts/build_studio.py</code>.</p>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.INVOICE_DATA || {customers: [], entries: [], days_off: [], timers: {}, drafts: [], holidays: {}};
+const $ = id => document.getElementById(id);
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtH = h => ('' + (+h)).replace(/\.0+$/, '');
+const fmtMoney = (a, c) => ({USD:'$',EUR:'€',GBP:'£',ILS:'₪'}[c] || (c + ' ')) + (+a).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const monthName = (y, m) => MONTHS[m - 1] + ' ' + y;
+const ymOf = d => d.slice(0, 7);
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const monthsInEntries = [...new Set(D.entries.map(e => ymOf(e.date)))].sort().reverse();
+const thisMonth = new Date().toISOString().slice(0, 7);
+const latestMonth = monthsInEntries[0] || thisMonth;
+let activeCustomer = D.customers[0] ? D.customers[0].id : null;
+let activeMonth = latestMonth;
+
+/* ---------- stats + customer picker ---------- */
+function refreshStats() {
+  $('st-cust').textContent = D.customers.length;
+  const m = D.entries.filter(e => ymOf(e.date) === activeMonth);
+  $('st-days').textContent = m.length;
+  const h = m.reduce((s, e) => s + (+e.hours || 0), 0);
+  $('st-hours').textContent = fmtH(Math.round(h * 100) / 100);
+  const bill = D.customers.reduce((s, c) => s + m.filter(e => e.customer === c.id).reduce((a, e) => a + (+e.hours || 0), 0) * (c.hourly_rate || 0), 0);
+  $('st-bill').textContent = fmtMoney(bill, 'USD');
+}
+function renderCustomers() {
+  const box = $('customer-picker'); box.innerHTML = '';
+  D.customers.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pick' + (c.id === activeCustomer ? ' on' : '');
+    b.innerHTML = esc(c.name) + '<small>' + esc(fmtMoney(c.hourly_rate, c.currency)) + '/hour · ' + esc(c.timesheet_format) + ' timesheet · ' + esc(c.invoice_format) + ' invoice</small>';
+    b.onclick = () => { activeCustomer = c.id; renderCustomers(); renderHours(); renderDraft(); };
+    box.appendChild(b);
+  });
+  const c = D.customers.find(x => x.id === activeCustomer);
+  $('customer-detail').innerHTML = c ? '<b>' + esc(c.name) + '</b>' +
+    (c.contact ? ' · ' + esc(c.contact) : '') + (c.email ? ' · ' + esc(c.email) : '') +
+    (c.timesheet_example ? '<br>Example timesheet on file — ALO copies its layout: <code>' + esc(c.timesheet_example) + '</code>' : '') +
+    (c.invoice_example ? '<br>Example invoice on file — ALO copies its layout: <code>' + esc(c.invoice_example) + '</code>' : '') : '';
+}
+
+/* ---------- day tracker: check in / check out ---------- */
+const TKEY = 'tnet-invoice-timer';
+const loadTimer = () => { try { return JSON.parse(localStorage.getItem(TKEY) || 'null'); } catch (e) { return null; } };
+const saveTimer = t => t ? localStorage.setItem(TKEY, JSON.stringify(t)) : localStorage.removeItem(TKEY);
+let timer = loadTimer();
+function fmtClock(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const p = n => String(n).padStart(2, '0');
+  return p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60);
+}
+function tick() {
+  if (!timer) { $('clock').textContent = '00:00:00'; $('clock-sub').textContent = 'Not checked in'; $('btn-in').disabled = false; $('btn-out').disabled = true; return; }
+  $('clock').textContent = fmtClock(Date.now() - new Date(timer.start).getTime());
+  $('clock-sub').textContent = 'Checked in ' + new Date(timer.start).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) + ' · ' + timer.customer;
+  $('btn-in').disabled = true; $('btn-out').disabled = false;
+}
+setInterval(tick, 1000); tick();
+$('btn-in').onclick = () => {
+  if (!activeCustomer) { $('log-msg').textContent = 'Pick a customer first.'; return; }
+  timer = {customer: activeCustomer, start: new Date().toISOString(), note: $('day-note').value.trim()};
+  saveTimer(timer); tick();
+  $('log-msg').textContent = 'Checked in for ' + activeCustomer + ' at ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) + '. Press “I finished working” when you stop.';
+};
+$('btn-out').onclick = () => {
+  if (!timer) return;
+  const start = new Date(timer.start), now = new Date();
+  const mins = Math.round((now - start) / 60000);
+  const hours = Math.round(mins / 15) / 4; // nearest quarter hour, for billing
+  const note = ($('day-note').value.trim() || timer.note || '');
+  const entry = {date: start.toISOString().slice(0, 10), customer: timer.customer, hours: hours,
+    start: start.toTimeString().slice(0, 5), end: now.toTimeString().slice(0, 5), notes: note, source: 'timer'};
+  downloadJSON([entry], 'invoice-maker-entry-' + entry.date + '.json');
+  $('log-msg').innerHTML = 'Worked <b>' + Math.floor(mins / 60) + 'h ' + String(mins % 60).padStart(2, '0') + 'm</b> (' + entry.start + '–' + entry.end + ') — logged <b>' + fmtH(hours) + ' hours</b> for ' + entry.date + '.<br>Downloaded the entry as a file — hand it to ALO (or run <code>python scripts/log.py --import invoice-maker-entry-' + entry.date + '.json</code>) and it joins the hours table.';
+  timer = null; saveTimer(null); tick();
+};
+function downloadJSON(entries, filename) {
+  const blob = new Blob([JSON.stringify({entries: entries}, null, 1)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$('btn-log-day').onclick = () => {
+  if (!activeCustomer) { $('log-msg').textContent = 'Pick a customer first.'; return; }
+  const note = $('day-note').value.trim();
+  const today = new Date().toISOString().slice(0, 10);
+  const entry = {date: today, customer: activeCustomer, hours: 8, start: '', end: '', notes: note, source: 'chat'};
+  downloadJSON([entry], 'invoice-maker-entry-' + today + '.json');
+  $('log-msg').innerHTML = 'Downloaded an entry for today (' + today + ', ' + activeCustomer + '). Tell ALO the hours — or edit the file first, then run <code>python scripts/log.py --import invoice-maker-entry-' + today + '.json</code>.';
+};
+$('btn-log-hours').onclick = () => {
+  $('log-msg').innerHTML = 'Just tell ALO in chat, for example: <code>I worked 7 hours today</code> — or <code>I worked all month 8 hours a day except holidays</code>. He logs it into the hours table.';
+};
+
+/* ---------- hours table ---------- */
+function monthOptions(sel, val) {
+  sel.innerHTML = '';
+  const all = [...new Set([thisMonth, ...monthsInEntries])].sort().reverse();
+  all.forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = monthName(+m.slice(0, 4), +m.slice(5, 7)); sel.appendChild(o); });
+  sel.value = val;
+}
+monthOptions($('month-sel'), activeMonth);
+monthOptions($('gen-month'), activeMonth);
+$('month-sel').onchange = e => { activeMonth = e.target.value; refreshStats(); renderHours(); };
+function renderHours() {
+  const q = ($('hours-filter').value || '').toLowerCase();
+  const rows = D.entries.filter(e => ymOf(e.date) === activeMonth && (!activeCustomer || e.customer === activeCustomer))
+    .filter(e => !q || (e.date + ' ' + e.customer + ' ' + (e.notes || '')).toLowerCase().includes(q));
+  const body = $('hours-body'); body.innerHTML = '';
+  let total = 0;
+  rows.forEach(e => {
+    total += (+e.hours || 0);
+    const tr = document.createElement('tr');
+    tr.dataset.id = e.id || '';
+    tr.innerHTML = '<td>' + esc(e.date) + '</td><td>' + esc(e.customer) + '</td>' +
+      '<td class="num" contenteditable="true" data-f="hours">' + esc(fmtH(e.hours)) + '</td>' +
+      '<td>' + esc((e.start ? e.start + '–' + e.end : '—')) + '</td>' +
+      '<td contenteditable="true" data-f="notes">' + esc(e.notes || '') + '</td>' +
+      '<td><span class="tag ' + (e.source === 'timer' ? 'timer' : e.source === 'screenshot' ? 'screenshot' : '') + '">' + esc(e.source || 'chat') + '</span></td>' +
+      '<td><button class="del" type="button" title="Remove this day">✕</button></td>';
+    tr.querySelector('.del').onclick = () => { tr.remove(); updateHoursFoot(); };
+    body.appendChild(tr);
+  });
+  const tr = document.createElement('tr'); tr.className = 'total';
+  tr.innerHTML = '<td colspan="2">Total — ' + rows.length + ' day(s)</td><td class="num">' + fmtH(Math.round(total * 100) / 100) + '</td><td colspan="4"></td>';
+  body.appendChild(tr);
+  updateHoursFoot();
+}
+function updateHoursFoot() {
+  const rows = [...document.querySelectorAll('#hours-body tr[data-id]')];
+  const total = rows.reduce((s, tr) => s + (+tr.querySelector('[data-f=hours]').textContent || 0), 0);
+  $('hours-foot').textContent = rows.length + ' day(s) in ' + monthName(+activeMonth.slice(0, 4), +activeMonth.slice(5, 7)) + ' · ' + fmtH(Math.round(total * 100) / 100) + ' hours. Edits here change this page only until you download them — see “Download changes”.';
+}
+$('hours-filter').oninput = renderHours;
+$('btn-export-hours').onclick = () => {
+  const entries = [...document.querySelectorAll('#hours-body tr[data-id]')].map(tr => {
+    const orig = D.entries.find(e => e.id === tr.dataset.id) || {};
+    return {id: tr.dataset.id, date: orig.date, customer: orig.customer,
+      hours: parseFloat(tr.querySelector('[data-f=hours]').textContent) || 0,
+      start: orig.start || '', end: orig.end || '',
+      notes: tr.querySelector('[data-f=notes]').textContent.trim(), source: orig.source || 'chat'};
+  });
+  downloadJSON(entries, 'invoice-maker-hours-' + activeMonth + '.json');
+  $('hours-foot').textContent = 'Downloaded ' + entries.length + ' entries. Hand the file to ALO (or run python scripts/log.py --import) and the hours table is updated.';
+};
+
+/* ---------- generate: review → approve → download ---------- */
+$('gen-month').onchange = e => { activeMonth = e.target.value; $('month-sel').value = activeMonth; refreshStats(); renderHours(); renderDraft(); };
+$('btn-gen-cmd').onclick = () => {
+  const what = $('gen-what').value;
+  $('gen-cmd').innerHTML = 'Ask ALO (or run it yourself):<code class="cmd">python scripts/generate.py --customer ' + esc(activeCustomer || 'alex') + ' --month ' + esc(activeMonth) + ' --what ' + what + '</code>Then rebuild this page with <code>python scripts/build_studio.py</code> and the draft appears below for review.';
+};
+function draftKey(c, m) { return 'tnet-invoice-approved-' + c + '-' + m; }
+function renderDraft() {
+  const y = +activeMonth.slice(0, 4), m = +activeMonth.slice(5, 7);
+  const d = D.drafts.find(x => x.customer === activeCustomer && x.year === y && x.month === m);
+  const area = $('draft-area'); area.innerHTML = '';
+  if (!d) {
+    area.innerHTML = '<p class="note" style="margin-top:12px">No draft for ' + esc(activeCustomer || '') + ' — ' + monthName(y, m) + ' yet. Use the command above and ALO will build it.</p>';
+    return;
+  }
+  const approved = d.status === 'approved' || localStorage.getItem(draftKey(d.customer, activeMonth)) === '1';
+  const banner = document.createElement('div');
+  banner.className = approved ? 'ok-banner' : 'draft-banner';
+  banner.innerHTML = approved
+    ? '<b>Approved' + (d.invoice_no ? ' · ' + esc(d.invoice_no) : '') + '.</b> ' + fmtH(d.hours) + ' hours · ' + fmtMoney(d.amount, d.currency) + '. Download it below.'
+    : '<b>DRAFT — not approved.</b> ' + fmtH(d.hours) + ' hours · ' + fmtMoney(d.amount, d.currency) + '. Review it carefully — it becomes downloadable only after you approve it.';
+  area.appendChild(banner);
+  const tabs = document.createElement('div'); tabs.className = 'tabs';
+  const mkBtn = (label, fn, dis) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (dis ? ' ghost' : ''); b.textContent = label; b.disabled = !!dis; b.onclick = fn; tabs.appendChild(b); return b; };
+  let current = d.timesheet_html;
+  const frame = document.createElement('iframe'); frame.className = 'preview'; frame.setAttribute('sandbox', ''); frame.srcdoc = current;
+  const show = (label, html) => { current = html; frame.srcdoc = html; [...tabs.querySelectorAll('button')].forEach(b => b.classList.toggle('ghost', b.textContent !== label)); };
+  mkBtn('Timesheet', () => show('Timesheet', d.timesheet_html));
+  if (d.invoice_html) mkBtn('Invoice', () => show('Invoice', d.invoice_html));
+  mkBtn(approved ? 'Approved ✓' : 'Approve', () => {
+    localStorage.setItem(draftKey(d.customer, activeMonth), '1');
+    $('gen-cmd').innerHTML = 'Approved in this browser. To make it permanent in the hours table, tell ALO (or run):<code class="cmd">python scripts/generate.py --customer ' + esc(d.customer) + ' --month ' + activeMonth + ' --approve</code>Then rebuild the studio with <code>python scripts/build_studio.py</code>.';
+    renderDraft();
+  }, approved);
+  const dl = (name, content, type) => { const blob = new Blob([content], {type: type}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  mkBtn('Download timesheet (HTML)', () => dl(d.customer + '-timesheet-' + activeMonth + '.html', d.timesheet_html, 'text/html'), !approved);
+  mkBtn('Download timesheet (CSV)', () => dl(d.customer + '-timesheet-' + activeMonth + '.csv', d.timesheet_csv, 'text/csv'), !approved);
+  if (d.invoice_html) mkBtn('Download invoice (HTML)', () => dl(d.customer + '-invoice-' + activeMonth + '.html', d.invoice_html, 'text/html'), !approved);
+  if (!approved) {
+    const hint = document.createElement('p'); hint.className = 'foot';
+    hint.textContent = 'Download is locked until you approve. Approving here unlocks the download in this browser; approving with the command above writes the final files on your computer too.';
+    area.appendChild(tabs); area.appendChild(hint); area.appendChild(frame);
+  } else { area.appendChild(tabs); area.appendChild(frame); }
+}
+
+/* ---------- Ask ALO (reads only the local table) ---------- */
+function aloAnswer(q) {
+  const low = q.toLowerCase();
+  const ym = (low.match(/(20\d\d)-(\d{1,2})/) || [])[1]
+    ? low.match(/(20\d\d)-(\d{1,2})/)
+    : (low.match(/(january|february|march|april|may|june|july|august|september|october|november|december)\s+(20\d\d)/) || [])[0]
+      ? (() => { const m = low.match(/(january|february|march|april|may|june|july|august|september|october|november|december)\s+(20\d\d)/); return [null, m[2], String(MONTHS.indexOf(m[1][0].toUpperCase() + m[1].slice(1)) + 1)]; })()
+      : null;
+  const year = ym ? +ym[1] : +activeMonth.slice(0, 4);
+  const mo = ym ? +ym[2] : +activeMonth.slice(5, 7);
+  const mon = year + '-' + String(mo).padStart(2, '0');
+  const cust = D.customers.find(c => low.includes(c.id.toLowerCase()) || low.includes(c.name.toLowerCase().split(' ')[0])) || D.customers.find(c => c.id === activeCustomer);
+  if (/check ?in|am i working|working now/.test(low)) {
+    const t = loadTimer();
+    return t ? 'Yes — ' + t.customer + ', checked in since ' + new Date(t.start).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) + '.' : 'No — nobody is checked in right now.';
+  }
+  if (/holiday/.test(low)) {
+    const lines = ['Holidays in ' + monthName(year, mo) + ':'];
+    Object.entries(D.holidays).filter(([d]) => d.startsWith(mon)).forEach(([d, n]) => lines.push('  ' + d + ' — ' + n));
+    D.days_off.filter(o => o.date.startsWith(mon)).forEach(o => lines.push('  ' + o.date + ' — day off: ' + (o.note || '')));
+    if (lines.length === 1) lines.push('  None.');
+    return lines.join('\n');
+  }
+  if (/did (i|we) not work|not worked|days off/.test(low)) {
+    const worked = new Set(D.entries.filter(e => e.date.startsWith(mon) && (!cust || e.customer === cust.id)).map(e => e.date));
+    const missing = [], off = [];
+    const days = new Date(year, mo, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(year, mo - 1, d);
+      if (dt.getDay() === 0 || dt.getDay() === 6) continue;
+      const iso = dt.toISOString().slice(0, 10);
+      if (worked.has(iso)) continue;
+      if (D.holidays[iso]) off.push(iso + ' (' + D.holidays[iso] + ')');
+      else if (D.days_off.find(o => o.date === iso)) off.push(iso + ' (day off)');
+      else missing.push(iso);
+    }
+    return 'Days you did not work in ' + monthName(year, mo) + (cust ? ' for ' + cust.name : '') + ' (weekdays only):\n' +
+      (missing.length ? '  Not logged: ' + missing.join(', ') + '\n' : '') +
+      (off.length ? '  Holidays / days off: ' + off.join(', ') : '') +
+      (!missing.length && !off.length ? '  None — every weekday has hours logged.' : '');
+  }
+  if (/what did i (work|do)|what was i doing/.test(low)) {
+    const dm = low.match(/(\d{1,2})[./](\d{1,2})[./](\d{4})|(\d{4})-(\d{1,2})-(\d{1,2})/);
+    let iso = null;
+    if (dm) iso = dm[3] ? dm[3] + '-' + dm[2].padStart(2, '0') + '-' + dm[1].padStart(2, '0') : dm[4] + '-' + dm[5].padStart(2, '0') + '-' + dm[6].padStart(2, '0');
+    else if (/today/.test(low)) iso = new Date().toISOString().slice(0, 10);
+    else if (/yesterday/.test(low)) iso = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    if (!iso) return 'Which day? For example: “what did I work on 12.12.2026?”';
+    const hits = D.entries.filter(e => e.date === iso);
+    if (!hits.length) return 'Nothing logged for ' + iso + '.' + (D.holidays[iso] ? ' That was ' + D.holidays[iso] + '.' : '');
+    return hits.map(e => e.customer + ': ' + fmtH(e.hours) + ' hours' + (e.start ? ' (' + e.start + '–' + e.end + ')' : '') + (e.notes ? ' — ' + e.notes : '')).join('\n');
+  }
+  if (/how much.*bill|what.*invoice|how much.*(owe|owed)|bill .* for/.test(low)) {
+    if (!cust) return 'Which customer?';
+    const h = D.entries.filter(e => e.customer === cust.id && e.date.startsWith(mon)).reduce((s, e) => s + (+e.hours || 0), 0);
+    return cust.name + ', ' + monthName(year, mo) + ': ' + fmtH(h) + ' hours × ' + fmtMoney(cust.hourly_rate, cust.currency) + ' = ' + fmtMoney(h * cust.hourly_rate, cust.currency) + '.';
+  }
+  if (/how many hours/.test(low)) {
+    const list = cust ? [cust] : D.customers;
+    const lines = list.map(c => {
+      const es = D.entries.filter(e => e.customer === c.id && e.date.startsWith(mon));
+      const h = es.reduce((s, e) => s + (+e.hours || 0), 0);
+      return c.id + ': ' + fmtH(h) + ' hours across ' + es.length + ' day(s) in ' + monthName(year, mo) + '.';
+    });
+    return lines.join('\n');
+  }
+  return 'I can answer from your hours table — try:\n  “how many hours did I work for Alex in December 2026?”\n  “which days did I not work in December 2026?”\n  “when was holiday in December 2026?”\n  “what did I work on 12.12.2026?”\n  “how much do I bill Alex for December 2026?”';
+}
+$('alo-form').onsubmit = e => { e.preventDefault(); $('alo-answer').textContent = aloAnswer($('alo-q').value.trim()); };
+
+/* ---------- boot ---------- */
+$('foot-generated').textContent = 'snapshot from ' + (D.generated_at || 'today');
+refreshStats(); renderCustomers(); renderHours(); renderDraft();
+</script>
+</body>
+</html>
