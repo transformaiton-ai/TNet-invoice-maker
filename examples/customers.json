@@ -1,0 +1,32 @@
+[
+ {
+  "id": "alex",
+  "name": "Alex Consulting Ltd",
+  "contact": "Alex Morgan",
+  "address": "12 Market Street, Irvine, CA 92614",
+  "email": "alex@alexconsulting.example",
+  "hourly_rate": 85,
+  "currency": "USD",
+  "timesheet_format": "detailed",
+  "invoice_format": "weekly",
+  "invoice_prefix": "INV-",
+  "next_invoice_no": 1,
+  "consultant": "Royal Dean",
+  "notes": "Weekly AI consulting. Timesheet lists every task; invoice groups by week."
+ },
+ {
+  "id": "sunset",
+  "name": "Sunset Yoga Studio",
+  "contact": "Maya Chen",
+  "address": "48 Ocean Ave, Laguna Beach, CA 92651",
+  "email": "hello@sunsetyoga.example",
+  "hourly_rate": 120,
+  "currency": "USD",
+  "timesheet_format": "simple",
+  "invoice_format": "single",
+  "invoice_prefix": "SY-",
+  "next_invoice_no": 1,
+  "consultant": "Royal Dean",
+  "notes": "Simple one-page timesheet; one invoice line for the whole month."
+ }
+]

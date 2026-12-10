@@ -1,0 +1,25 @@
+{
+ "entries": [
+  {
+   "date": "2026-12-07",
+   "customer": "alex",
+   "hours": 8,
+   "notes": "ClickUp: onboarding flow, invoice review",
+   "source": "screenshot"
+  },
+  {
+   "date": "2026-12-08",
+   "customer": "alex",
+   "hours": 8,
+   "notes": "ClickUp: AI training prep, chatbot replies",
+   "source": "screenshot"
+  },
+  {
+   "date": "2026-12-09",
+   "customer": "alex",
+   "hours": 6,
+   "notes": "ClickUp: automation audit (half day)",
+   "source": "screenshot"
+  }
+ ]
+}

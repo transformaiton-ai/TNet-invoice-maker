@@ -1,0 +1,220 @@
+{
+ "entries": [
+  {
+   "date": "2026-12-01",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "ClickUp setup and task review",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-02",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "AI training session prep",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-03",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Vet clinic workflow mapping",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-04",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Invoice review and follow-ups",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-07",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Client onboarding flow",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-08",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Automation audit for the front desk",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-09",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "AI tools demo for the team",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-10",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Weekly report and planning",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-11",
+   "customer": "alex",
+   "hours": 7,
+   "start": "",
+   "end": "",
+   "notes": "Chatbot replies review",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-14",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Social content pipeline setup",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-15",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "ClickUp setup and task review",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-16",
+   "customer": "alex",
+   "hours": 7.75,
+   "start": "09:12",
+   "end": "17:05",
+   "notes": "AI training session prep",
+   "source": "timer"
+  },
+  {
+   "date": "2026-12-17",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Vet clinic workflow mapping",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-18",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Invoice review and follow-ups",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-21",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Client onboarding flow",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-22",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Automation audit for the front desk",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-23",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "AI tools demo for the team",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-28",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Weekly report and planning",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-29",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Chatbot replies review",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-30",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "Social content pipeline setup",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-31",
+   "customer": "alex",
+   "hours": 8,
+   "start": "",
+   "end": "",
+   "notes": "ClickUp setup and task review",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-03",
+   "customer": "sunset",
+   "hours": 4,
+   "start": "",
+   "end": "",
+   "notes": "Booking system walkthrough",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-10",
+   "customer": "sunset",
+   "hours": 4,
+   "start": "",
+   "end": "",
+   "notes": "Class schedule automation",
+   "source": "chat"
+  },
+  {
+   "date": "2026-12-17",
+   "customer": "sunset",
+   "hours": 3,
+   "start": "",
+   "end": "",
+   "notes": "Review replies and follow-up",
+   "source": "chat"
+  }
+ ]
+}
