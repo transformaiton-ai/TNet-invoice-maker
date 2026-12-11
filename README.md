@@ -13,6 +13,24 @@ You do the work, you tell ALO — in chat, with two buttons, or with a screensho
 
 No API key, no signup, no monthly fee. It runs on your own Claude or GPT plan, with your own tokens. ALO is the chat agent inside it.
 
+## See it in action
+
+![TNet Invoice Maker in action](assets/demo.gif)
+
+### Every feature
+
+![Pick a customer](assets/01-customers.png)
+
+![Day tracker — check in, check out](assets/02-day-tracker.png)
+
+![The hours table](assets/03-hours-table.png)
+
+![Review the draft first](assets/04-draft-review.png)
+
+![Approve — then download](assets/05-approved-download.png)
+
+![Ask ALO anything](assets/06-ask-alo.png)
+
 ## 1. Log the work — three ways in
 
 **Tell ALO in chat.** The simplest way, any day:
@@ -140,6 +158,7 @@ No — "all month" fills weekdays (Monday to Friday) except holidays. Say "every
 
 ```
 SKILL.md                 Instructions Claude follows
+assets/                  Screenshots of every feature + demo.gif (the tool in action)
 docs/install.md          Install, step by step
 docs/usage.md            Logging hours, the timer, screenshots, the review flow, troubleshooting
 examples/customers.json  Two sample customers with different formats
