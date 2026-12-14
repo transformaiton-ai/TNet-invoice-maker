@@ -17,6 +17,16 @@ No API key, no signup, no monthly fee. It runs on your own Claude or GPT plan, w
 
 ![TNet Invoice Maker in action](assets/demo.gif)
 
+### Feature clips
+
+| Tell ALO your hours | Check in, check out | Ask ALO |
+|:---:|:---:|:---:|
+| ![Tell ALO your hours](assets/gifs/01-tell-alo.gif) | ![Check in, check out](assets/gifs/02-check-in-check-out.gif) | ![Ask ALO](assets/gifs/03-ask-alo.gif) |
+| **Holidays built in** | **Every client, own rules** | **Review, approve, download** |
+| ![Holidays built in](assets/gifs/04-holidays.gif) | ![Every client, own rules](assets/gifs/05-every-client.gif) | ![Review, approve, download](assets/gifs/06-review-approve.gif) |
+
+*Clips from the TNet Invoice Maker demo video. The clients, hours and amounts in them are the example data that ships with the tool.*
+
 ### Every feature
 
 ![Pick a customer](assets/01-customers.png)
